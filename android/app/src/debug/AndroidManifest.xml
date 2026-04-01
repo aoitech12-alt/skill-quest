@@ -1,0 +1,22 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-permission android:name="android.permission.INTERNET"/>
+
+    <application>
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+
+            <!-- Deep link for Supabase Google OAuth redirect -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:scheme="com.skillquest.app"
+                    android:host="login-callback" />
+            </intent-filter>
+
+        </activity>
+    </application>
+
+</manifest>

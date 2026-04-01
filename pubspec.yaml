@@ -1,0 +1,94 @@
+name: quiz_app
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.0.0  # Updated broader safe range (Flutter 3.41 era uses Dart ~3.7.x – adjust if needed)
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  flutter_riverpod: ^2.5.1          # or ^3.x if you're on Riverpod 3
+  riverpod_annotation: ^2.3.5       # if using code gen
+  shared_preferences: ^2.3.0
+  confetti: ^0.7.0
+  google_fonts: ^6.2.1
+  image_picker: ^1.2.1
+  path_provider: ^2.1.5
+  path: ^1.9.1
+  url_launcher: ^6.3.0
+  google_sign_in: ^7.2.0
+  webview_flutter: ^4.13.1
+  supabase_flutter: ^2.12.0
+  onesignal_flutter: ^5.4.6
+  flutter_local_notifications: ^18.0.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0
+  flutter_launcher_icons: ^0.14.4
+  flutter_native_splash: ^2.4.7
+
+flutter:
+  uses-material-design: true
+
+  assets:
+    - assets/images/logo.png
+    # - assets/images/atibyan.png      # Centered logo for splash (preferably transparent)
+
+# ───────────────────────────────────────────────
+#   APP ICON CONFIGURATION (flutter_launcher_icons)
+# ───────────────────────────────────────────────
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/logo.png"
+
+  remove_alpha_ios: true                  # Required for App Store compliance
+  min_sdk_android: 21                     # Safe modern default
+
+  # Adaptive icon (Android 8+): foreground + background color/shape
+  adaptive_icon_background: "#7C4DFF"     # Vibrant purple (change to your brand color)
+  adaptive_icon_foreground: "assets/images/logo.png"
+
+  # Optional: windows / macos / web support (uncomment if needed)
+  # windows:
+  #   generate: true
+  #   image_path: "assets/icon/app_icon.png"
+  # macos:
+  #   generate: true
+  #   image_path: "assets/icon/app_icon.png"
+
+# ───────────────────────────────────────────────
+#   NATIVE SPLASH SCREEN CONFIG (flutter_native_splash)
+# ───────────────────────────────────────────────
+flutter_native_splash:
+  # Light mode
+  color: "#E8EAF6"                        # Very light purple-gray background
+  image: assets/images/logo.png
+  branding: assets/images/logo.png          # Optional small bottom logo/text (e.g. "AOI TECH")
+
+  # Dark mode (optional – good for modern apps)
+  color_dark: "#1A237E"                   # Dark indigo
+  image_dark: assets/images/logo.png
+  branding_dark: assets/images/logo.png
+
+  # Android 12+ (required for modern Android – animated icon support)
+  android_12:
+    color: "#E8EAF6"
+    image: assets/images/logo.png
+    icon_background_color: "#7C4DFF"      # Matches adaptive icon
+
+  # General options
+  fullscreen: true                        # Better full-screen feel on most devices
+  ios: true
+  android: true
+  web: false                              # Set true if you want web splash too
+
+  # Optional: faster fade-out after Flutter loads (default is ~500ms)
+  # android_gravity: center
+  # ios_content_mode: center
